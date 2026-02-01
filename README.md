@@ -1,43 +1,55 @@
-# Astro Starter Kit: Minimal
+# Narvana Website
 
-```sh
-bun create astro@latest -- --template minimal
-```
+[![Astro](https://img.shields.io/badge/Astro-5.0+-BC52EE?style=flat&logo=astro)](https://astro.build/)
+[![Bun](https://img.shields.io/badge/Bun-1.1+-f9f1e1?style=flat&logo=bun&logoColor=black)](https://bun.sh/)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/narvanalabs/control-plane/blob/main/LICENSE)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The landing page for **Narvana**, a self-hosted Platform-as-a-Service (PaaS) control plane built with Go and Nix.
 
-## 🚀 Project Structure
+Narvana provides a modern, Nix-native approach to application deployment with automatic build detection, multi-tenancy support, and distributed node management.
 
-Inside of your Astro project, you'll see the following folders and files:
+> [!NOTE]
+> This repository contains the source code for the Narvana marketing website and landing page. For the core platform, see the [Narvana Control Plane](https://github.com/narvanalabs/control-plane) repository.
+
+## Project Structure
+
+Inside this Astro project, you'll find:
 
 ```text
 /
-├── public/
+├── public/          # Static assets (images, icons, etc.)
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/  # Reusable Astro components
+│   ├── layouts/     # Page layouts
+│   └── pages/       # Website routes (e.g., index.astro)
+├── astro.config.mjs # Astro configuration
+└── package.json     # Project dependencies and scripts
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+All commands are run from the root of the project using [Bun](https://bun.sh/):
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Command       | Action                                      |
+| :------------ | :------------------------------------------ |
+| `bun install` | Installs dependencies                       |
+| `bun dev`     | Starts local dev server at `localhost:4321` |
+| `bun build`   | Build the production site to `./dist/`      |
+| `bun preview` | Preview the build locally                   |
+| `bun astro`   | Run Astro CLI commands                      |
 
-## 🧞 Commands
+## Built With
 
-All commands are run from the root of the project, from a terminal:
+- **[Astro](https://astro.build)** - The web framework for content-driven websites.
+- **[Bun](https://bun.sh)** - Fast all-in-one JavaScript runtime.
+- **Vanilla CSS** - For styling and performance.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+## License
 
-## 👀 Want to learn more?
+This project is licensed under the Apache License 2.0. See the [LICENSE](https://github.com/narvanalabs/control-plane/blob/main/LICENSE) in the control-plane repository for details.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+---
+
+<p align="center">
+  Built with Nix and Go by Narvana Labs
+</p>
