@@ -153,7 +153,8 @@ const technicalMatrix = [
       .pricing-page {
         padding-top: 140px;
         position: relative;
-        background: #030304;
+        background: var(--bg);
+        transition: var(--theme-transition);
       }
 
       .page-glow {
@@ -217,8 +218,9 @@ const technicalMatrix = [
       .technical-matrix {
         padding: 3rem;
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.01);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        transition: var(--theme-transition);
       }
 
       .matrix-grid { display: flex; flex-direction: column; width: 100%; }
