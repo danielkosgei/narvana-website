@@ -1,0 +1,74 @@
+---
+---
+
+<section class="cta-section text-center">
+  <div class="container">
+    <div class="cta-card animate">
+      <span class="eyebrow">Ready to orbit?</span>
+      <h2>Join the future of deployment.</h2>
+      <p>Experience the power of Nix-native orchestration today. No credit card required to start.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-primary">Provision Node</a>
+        <a href="#" class="btn btn-glass">Schedule Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section { padding: var(--space-16) 0 var(--space-32); position: relative; }
+  .cta-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 400px;
+    background: radial-gradient(circle at bottom, rgba(99, 102, 241, 0.05), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .cta-card { 
+    padding: var(--space-24) var(--space-12); 
+    text-align: center; 
+    border-radius: var(--radius-lg); 
+    position: relative; 
+    overflow: hidden; 
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(20px);
+  }
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.02), transparent);
+    pointer-events: none;
+  }
+
+  .cta-card h2 { font-size: 5rem; margin-bottom: var(--space-6); letter-spacing: -0.06em; font-weight: 800; }
+  .cta-card p { font-size: 1.5rem; color: var(--text-secondary); margin-bottom: var(--space-12); max-width: 620px; margin-inline: auto; line-height: 1.5; }
+  
+  .cta-btns { display: flex; gap: var(--space-6); justify-content: center; }
+
+  .text-center { text-align: center; }
+
+  .eyebrow { 
+    color: var(--accent); 
+    font-size: 0.8rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    letter-spacing: 0.4rem; 
+    margin-bottom: var(--space-4); 
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  @media (max-width: 768px) {
+    .cta-card h2 { font-size: 3rem; }
+    .cta-card p { font-size: 1.15rem; }
+    .cta-btns { flex-direction: column; }
+  }
+</style>

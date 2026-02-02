@@ -1,17 +1,158 @@
 ---
+import '../styles/index.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import CTA from '../components/CTA.astro';
+import Hero from '../components/Hero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
 
+const features = [
+  {
+    index: "01",
+    title: "Nix-Native Runtime",
+    description: "Built on top of Nix flakes, providing the ultimate abstraction for reproducible builds and environments."
+  },
+  {
+    index: "02",
+    title: "Dual Build Engines",
+    description: "Support for both Nix store paths and native OCI containers, giving you flexibility across legacy and modern stacks."
+  },
+  {
+    index: "03",
+    title: "Predictive Scheduling",
+    description: "Our control plane predicts node capacity and health, ensuring 99.99% availability for your critical workloads."
+  },
+  {
+    index: "04",
+    title: "Immutable Pipelines",
+    description: "Every deployment is a stateless transition, making rollbacks instantaneous and side-effect free."
+  },
+  {
+    index: "05",
+    title: "Global Binary Cache",
+    description: "Integrated S3-backed binary cache to share build results across your entire infrastructure cluster."
+  },
+  {
+    index: "06",
+    title: "Distributed Logging",
+    description: "Real-time log streaming from edge nodes directly to your console with sub-millisecond latency."
+  }
+];
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Narvana is a premium, self-hosted, Nix-native PaaS control plane for immutable infrastructure." />
+    <title>Narvana — The Next-Gen Nix-Native Control Plane</title>
+  </head>
+  <body>
+    <Navbar />
+    
+    <main>
+      <Hero />
+      
+      <!-- Premium Info Banner -->
+      <section class="info-banner">
+        <div class="container banner-grid">
+          <div class="banner-item animate delay-1">
+            <span class="val">25ms</span>
+            <span class="lbl">Avg. Latency</span>
+          </div>
+          <div class="banner-item animate delay-2">
+            <span class="val">100%</span>
+            <span class="lbl">Immutable</span>
+          </div>
+          <div class="banner-item animate delay-3">
+            <span class="val">Zero</span>
+            <span class="lbl">Downtime Rollbacks</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features-section">
+        <div class="container">
+          <header class="section-header animate">
+            <span class="eyebrow">Capabilities</span>
+            <h2>Architected for Scale.</h2>
+            <p>A full-stack orchestration layer that handles the complexity of immutable infrastructure.</p>
+          </header>
+          
+          <!-- Explicitly named class for verification -->
+          <div class="features-grid">
+            {features.map((feature, i) => (
+              <div class={`animate delay-${(i % 3) + 1}`}>
+                <FeatureCard {...feature} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      <CTA />
+    </main>
+    
+    <Footer />
+
+    <style>
+      .info-banner {
+        padding: var(--space-12) 0;
+        border-top: 1px solid var(--border);
+        background: linear-gradient(to bottom, rgba(255,255,255,0.01), transparent);
+      }
+
+      .banner-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-8);
+        text-align: center;
+      }
+
+      .val { display: block; font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -0.05em; }
+      .lbl { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+      .features-section { 
+        padding: var(--space-32) 0;
+        position: relative;
+      }
+      .features-section::before {
+        content: '';
+        position: absolute;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 200px;
+        background: radial-gradient(ellipse at center, rgba(94, 234, 212, 0.05), transparent 70%);
+        pointer-events: none;
+      }
+
+      .section-header { margin-bottom: var(--space-16); max-width: 700px; }
+      .eyebrow { 
+        color: var(--accent); 
+        font-size: 0.8rem; 
+        font-weight: 700; 
+        text-transform: uppercase; 
+        letter-spacing: 0.3rem; 
+        margin-bottom: var(--space-4); 
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+      }
+      .section-header h2 { font-size: 4rem; margin-bottom: var(--space-6); letter-spacing: -0.05em; }
+      .section-header p { font-size: 1.25rem; color: var(--text-secondary); line-height: 1.6; }
+
+
+      .banner-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-8);
+      }
+      @media (max-width: 768px) {
+        .cta-card h2 { font-size: 3rem; }
+        .cta-card p { font-size: 1.15rem; }
+      }
+    </style>
+  </body>
 </html>

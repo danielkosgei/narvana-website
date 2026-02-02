@@ -1,0 +1,92 @@
+---
+---
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="brand">
+      <span class="logo-txt">narvana</span>
+      <p>The control plane for critical infrastructure. Modern orchestration for high-stakes workloads.</p>
+    </div>
+    <div class="links">
+      <div class="col">
+        <h4>Platform</h4>
+        <a href="/">Home</a>
+        <a href="#">Engine</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="col">
+        <h4>Resources</h4>
+        <a href="#">Docs</a>
+        <a href="/pricing">Pricing</a>
+        <a href="#">Status</a>
+      </div>
+      <div class="col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { 
+    padding: var(--space-24) 0 var(--space-12); 
+    border-top: 1px solid var(--border); 
+    background: #030304; 
+    color: var(--text-muted);
+    position: relative;
+    z-index: 10;
+  }
+  .footer-grid { 
+    display: grid; 
+    grid-template-columns: 1.5fr 1fr; 
+    gap: var(--space-16); 
+  }
+  
+  .logo-txt { 
+    font-size: 1.5rem; 
+    font-weight: 800; 
+    margin-bottom: var(--space-4); 
+    display: block; 
+    color: var(--text);
+    letter-spacing: -0.05em;
+  }
+  .brand p { 
+    color: var(--text-muted); 
+    max-width: 280px; 
+    font-size: 0.9rem; 
+    line-height: 1.7; 
+  }
+  
+  .links { 
+    display: flex; 
+    gap: var(--space-24); 
+    justify-content: flex-end; 
+  }
+  
+  .col h4 { 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.15em; 
+    margin-bottom: var(--space-8); 
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  .col a { 
+    display: block; 
+    font-size: 0.85rem; 
+    color: var(--text-muted); 
+    margin-bottom: var(--space-3); 
+    font-family: 'JetBrains Mono', monospace;
+    transition: color 0.2s ease;
+  }
+  
+  .col a:hover { color: var(--accent); }
+
+  @media (max-width: 1024px) {
+    .footer-grid { grid-template-columns: 1fr; gap: var(--space-12); }
+    .links { justify-content: flex-start; flex-wrap: wrap; }
+  }
+</style>

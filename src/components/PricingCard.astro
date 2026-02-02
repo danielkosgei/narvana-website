@@ -1,0 +1,209 @@
+---
+interface Props {
+  title: string;
+  price: string;
+  description: string;
+  features: string[];
+  cta: string;
+  highlighted?: boolean;
+}
+
+const { title, price, description, features, cta, highlighted = false } = Astro.props;
+---
+
+<div class={`pricing-card glass ${highlighted ? 'highlighted' : ''}`}>
+  {highlighted && <div class="badge-premium">RECOMMENDED</div>}
+  
+  <div class="card-header">
+    <div class="header-top">
+      <span class="tier-name mono">{title}</span>
+      {highlighted && <span class="data-badge">99.99% Uptime</span>}
+      {!highlighted && <span class="data-badge secondary">Open Source</span>}
+    </div>
+    
+    <div class="price-row">
+      <div class="price-container">
+        <span class="currency">$</span>
+        <span class="amount">{price}</span>
+        <span class="period">/mo</span>
+      </div>
+      <p class="description">{description}</p>
+    </div>
+  </div>
+  
+  <div class="divider"></div>
+  
+  <div class="content-slice">
+    <span class="slice-label">CAPABILITIES</span>
+    <ul class="features-list">
+      {features.map(feature => (
+        <li class="feature-item">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span class="mono">{feature}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="card-actions">
+    <a href="#" class={`btn ${highlighted ? 'btn-primary' : 'btn-glass'} full-width`}>
+      {cta}
+    </a>
+    <span class="action-subtext mono">{highlighted ? "Provision Cluster →" : "Clone Repo →"}</span>
+  </div>
+</div>
+
+<style>
+  .pricing-card {
+    position: relative;
+    padding: 3.5rem !important; /* FORCED radical breathing room */
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    height: 100%;
+    background: rgba(3, 3, 4, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(94, 234, 212, 0.2);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+  }
+
+  .highlighted {
+    background: rgba(94, 234, 212, 0.02);
+    border-color: rgba(94, 234, 212, 0.15);
+  }
+
+  .badge-premium {
+    position: absolute;
+    top: 0;
+    left: 3.5rem;
+    transform: translateY(-50%);
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    letter-spacing: 0.15em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .tier-name {
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+
+  .data-badge {
+    font-size: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.2rem 0.6rem;
+    background: rgba(94, 234, 212, 0.1);
+    color: var(--accent);
+    border-radius: 4px;
+    border: 1px solid rgba(94, 234, 212, 0.2);
+  }
+  .data-badge.secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .price-container {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2rem;
+  }
+
+  .currency { font-size: 1.5rem; font-weight: 700; color: var(--text-muted); }
+  .amount { font-size: 4.5rem; font-weight: 800; color: var(--text); letter-spacing: -0.05em; line-height: 1; }
+  .period { font-size: 1rem; color: var(--text-muted); }
+
+  .description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 320px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.1), transparent);
+    width: 100%;
+  }
+
+  .content-slice {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+  }
+
+  .slice-label {
+    font-size: 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+
+  .features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  .check-icon {
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .action-subtext {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+  }
+
+  .btn.full-width { width: 100%; padding: 1.25rem; font-size: 1rem; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+</style>

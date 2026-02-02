@@ -1,0 +1,279 @@
+---
+import '../styles/index.css';
+import Navbar from '../components/Navbar.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+import PricingCard from '../components/PricingCard.astro';
+
+const communityTier = {
+  title: "Self-Hosted",
+  price: "0",
+  description: "The full Narvana experience, running on your own infrastructure. Open, auditable, and Nix-native.",
+  features: [
+    "Unlimited clusters",
+    "Self-hosted control plane",
+    "Open binary cache integration",
+    "GitHub Action integration",
+    "Community Nix flakes"
+  ],
+  cta: "Get Started"
+};
+
+const cloudTiers = [
+  {
+    title: "Managed Cloud",
+    price: "49",
+    description: "Production-grade orchestration without the ops overhead. We handle the control plane.",
+    features: [
+      "25 Managed Nodes included",
+      "Global S3-backed binary cache",
+      "99.99% Control Plane SLA",
+      "Predictive auto-scaling",
+      "Priority security patches"
+    ],
+    cta: "Scale with Narvana",
+    highlighted: true
+  }
+];
+
+const technicalMatrix = [
+  { capability: "Managed Nodes", community: "Unlimited", cloud: "25 ($0.05/extra)" },
+  { capability: "Binary Cache", community: "Local/S3 (Custom)", cloud: "Global (Managed S3)" },
+  { capability: "Control Plane", community: "User-Managed", cloud: "Narvana-Managed" },
+  { capability: "Rollbacks", community: "Instant (Local)", cloud: "Instant (Global Edge)" },
+  { capability: "Log Streaming", community: "Standard", cloud: "Sub-ms Latency" },
+  { capability: "Compliance", community: "User-Defined", cloud: "SOC2 Type II Ready" },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing — Narvana Control Plane</title>
+  </head>
+  <body>
+    <Navbar />
+    
+    <main class="pricing-page">
+      <div class="page-glow upper"></div>
+      
+      <section class="pricing-hero">
+        <div class="container text-center">
+          <div class="technical-eyebrow animate">
+            <span class="code-tag">v2.4.0-STABLE</span>
+            <span class="sep">|</span>
+            <span class="status-msg">PRICING_STRATEGY_LOADED</span>
+          </div>
+          <h1 class="animate delay-1">Choose your <span class="text-glow">Control Plane.</span></h1>
+          <p class="hero-desc animate delay-2">
+            Whether you run on bare metal or our global edge, Narvana provides 
+            the same immutable, Nix-native substrate for your workloads.
+          </p>
+        </div>
+      </section>
+
+      <!-- Path Selection: Asymmetrical Grid -->
+      <section class="path-selection">
+        <div class="container">
+          <div class="editorial-grid">
+            <div class="path-item community animate delay-3">
+              <header class="path-header">
+                <h2>Autonomous.</h2>
+                <p>Run Narvana on your own terms. Full sovereignty over your build-closure and deployment lifecycle.</p>
+              </header>
+              <PricingCard {...communityTier} />
+            </div>
+
+            <div class="path-item managed animate delay-4">
+              <header class="path-header">
+                <h2>Orchestrated.</h2>
+                <p>Focus on your code, not the control plane. We manage the state, scaling, and binary caching.</p>
+              </header>
+              <PricingCard {...cloudTiers[0]} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="matrix-section">
+        <div class="container">
+          <div class="matrix-header animate">
+            <div class="eyebrow">Technical Matrix</div>
+            <h3>Deep Inspection</h3>
+            <p>Every node, every packet, every build. Auditable performance metrics.</p>
+          </div>
+
+          <div class="technical-matrix glass animate delay-1">
+            <div class="matrix-grid">
+              <div class="matrix-row header">
+                <div class="cap-name">CAPABILITY</div>
+                <div class="tier-val">SELF-HOSTED</div>
+                <div class="tier-val accent">CLOUD</div>
+              </div>
+              {technicalMatrix.map(row => (
+                <div class="matrix-row">
+                  <div class="cap-name">{row.capability}</div>
+                  <div class="tier-val mono">{row.community}</div>
+                  <div class="tier-val mono accent">{row.cloud}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="usage-section animate">
+        <div class="container">
+          <div class="usage-card glass">
+            <div class="usage-info">
+              <h4>Usage-Based Precision</h4>
+              <p>Scaling past 25 nodes? Our Cloud tier scales with your infrastructure demand.</p>
+            </div>
+            <div class="usage-metrics mono">
+              <div class="metric">
+                <span class="val">$0.021</span>
+                <span class="lbl">per vCPU hour</span>
+              </div>
+              <div class="metric">
+                <span class="val">$0.005</span>
+                <span class="lbl">per GB RAM hour</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <CTA />
+    </main>
+
+    <Footer />
+
+    <style>
+      .pricing-page {
+        padding-top: 140px;
+        position: relative;
+        background: #030304;
+      }
+
+      .page-glow {
+        position: absolute;
+        width: 100%;
+        height: 800px;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .page-glow.upper {
+        top: 0;
+        background: radial-gradient(circle at 50% 0, rgba(94, 234, 212, 0.08), transparent 70%);
+      }
+
+      .technical-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 2rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.05em;
+      }
+      .code-tag { color: var(--accent); font-weight: 700; }
+      .sep { opacity: 0.2; }
+      .status-msg { color: var(--text-muted); }
+
+      .pricing-hero h1 { font-size: 5.5rem; letter-spacing: -0.06em; margin-bottom: 1.5rem; line-height: 1; }
+      .hero-desc { max-width: 700px; margin-inline: auto; font-size: 1.4rem; color: var(--text-secondary); line-height: 1.5; }
+
+      .path-selection { padding: 8rem 0; }
+      .editorial-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      .path-item { display: flex; flex-direction: column; gap: 3rem; }
+      .path-header { max-width: 440px; }
+      .path-header h2 { font-size: 3.5rem; letter-spacing: -0.04em; margin-bottom: 1rem; }
+      .path-header p { font-size: 1.1rem; color: var(--text-muted); line-height: 1.6; }
+
+      .matrix-section { padding: 4rem 0 10rem; }
+      .matrix-header { margin-bottom: 4rem; }
+      .matrix-header .eyebrow { 
+        color: var(--accent); 
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      .matrix-header h3 { font-size: 3rem; margin-bottom: 1rem; }
+      .matrix-header p { color: var(--text-secondary); font-size: 1.1rem; }
+
+      .technical-matrix {
+        padding: 3rem;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.01);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .matrix-grid { display: flex; flex-direction: column; width: 100%; }
+      .matrix-row {
+        display: grid;
+        grid-template-columns: 2.5fr 1.25fr 1.25fr;
+        padding: 2rem 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        align-items: center;
+        gap: 2rem;
+      }
+      .matrix-row.header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        background: rgba(255, 255, 255, 0.02);
+        margin: -2rem -2.5rem 0;
+        padding: 1.5rem 4rem;
+        border-radius: 12px 12px 0 0;
+      }
+      .matrix-row:last-child { border-bottom: none; }
+
+      .cap-name { font-weight: 600; font-size: 1rem; color: var(--text); }
+      .tier-val { font-size: 0.95rem; color: var(--text-secondary); }
+      .tier-val.accent { color: var(--accent); opacity: 0.9; }
+
+      .usage-section { padding: 0 0 10rem; }
+      .usage-card {
+        padding: 4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 12px;
+      }
+
+      .usage-info h4 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+      .usage-info p { color: var(--text-muted); font-size: 1rem; }
+
+      .usage-metrics { display: flex; gap: 4rem; }
+      .metric { display: flex; flex-direction: column; gap: 0.5rem; }
+      .metric .val { font-size: 2.5rem; font-weight: 800; color: var(--accent); }
+      .metric .lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+      @media (max-width: 1024px) {
+        .editorial-grid { grid-template-columns: 1fr; gap: 6rem; }
+        .usage-card { flex-direction: column; gap: 3rem; text-align: center; }
+        .usage-metrics { flex-direction: column; gap: 2rem; }
+        .pricing-hero h1 { font-size: 3.5rem; }
+        .matrix-row { grid-template-columns: 1fr; gap: 1rem; }
+        .matrix-row.header { display: none; }
+      }
+    </style>
+  </body>
+</html>
+  </body>
+</html>
