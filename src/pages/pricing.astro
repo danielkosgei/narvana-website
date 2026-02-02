@@ -105,20 +105,22 @@ const technicalMatrix = [
             <p>Every node, every packet, every build. Auditable performance metrics.</p>
           </div>
 
-          <div class="technical-matrix glass animate delay-1">
-            <div class="matrix-grid">
-              <div class="matrix-row header">
-                <div class="cap-name">CAPABILITY</div>
-                <div class="tier-val">SELF-HOSTED</div>
-                <div class="tier-val accent">CLOUD</div>
-              </div>
-              {technicalMatrix.map(row => (
-                <div class="matrix-row">
-                  <div class="cap-name">{row.capability}</div>
-                  <div class="tier-val mono">{row.community}</div>
-                  <div class="tier-val mono accent">{row.cloud}</div>
+          <div class="technical-matrix-wrapper">
+            <div class="technical-matrix glass animate delay-1">
+              <div class="matrix-grid">
+                <div class="matrix-row header">
+                  <div class="cap-name">CAPABILITY</div>
+                  <div class="tier-val">SELF-HOSTED</div>
+                  <div class="tier-val accent">CLOUD</div>
                 </div>
-              ))}
+                {technicalMatrix.map(row => (
+                  <div class="matrix-row">
+                    <div class="cap-name">{row.capability}</div>
+                    <div class="tier-val mono">{row.community}</div>
+                    <div class="tier-val mono accent">{row.cloud}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -186,10 +188,13 @@ const technicalMatrix = [
       .sep { opacity: 0.2; }
       .status-msg { color: var(--text-muted); }
 
-      .pricing-hero h1 { font-size: 5.5rem; letter-spacing: -0.06em; margin-bottom: 1.5rem; line-height: 1; }
-      .hero-desc { max-width: 700px; margin-inline: auto; font-size: 1.4rem; color: var(--text-secondary); line-height: 1.5; }
+      .pricing-hero h1 { font-size: clamp(3rem, 10vw, 5.5rem); letter-spacing: -0.04em; margin-bottom: 1.5rem; line-height: 1; }
+      .hero-desc { max-width: 700px; margin-inline: auto; font-size: clamp(1.1rem, 3vw, 1.4rem); color: var(--text-secondary); line-height: 1.5; }
 
       .path-selection { padding: 8rem 0; }
+      @media (max-width: 768px) {
+        .path-selection { padding: 4rem 0; }
+      }
       .editorial-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -199,11 +204,18 @@ const technicalMatrix = [
 
       .path-item { display: flex; flex-direction: column; gap: 3rem; }
       .path-header { max-width: 440px; }
-      .path-header h2 { font-size: 3.5rem; letter-spacing: -0.04em; margin-bottom: 1rem; }
+      .path-header h2 { font-size: clamp(2.5rem, 8vw, 3.5rem); letter-spacing: -0.03em; margin-bottom: 1rem; }
       .path-header p { font-size: 1.1rem; color: var(--text-muted); line-height: 1.6; }
+
+      @media (max-width: 1024px) {
+        .path-header { text-align: center; margin-inline: auto; }
+      }
 
       .matrix-section { padding: 4rem 0 10rem; }
       .matrix-header { margin-bottom: 4rem; }
+      @media (max-width: 1024px) {
+        .matrix-header { text-align: center; }
+      }
       .matrix-header .eyebrow { 
         color: var(--accent); 
         font-family: 'JetBrains Mono', monospace;
@@ -212,8 +224,20 @@ const technicalMatrix = [
         text-transform: uppercase;
         margin-bottom: 1rem;
       }
-      .matrix-header h3 { font-size: 3rem; margin-bottom: 1rem; }
+      .matrix-header h3 { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 1rem; }
       .matrix-header p { color: var(--text-secondary); font-size: 1.1rem; }
+
+      .technical-matrix-wrapper {
+        overflow-x: auto;
+        padding-bottom: 1rem;
+        margin: 0 -1rem; /* Negative margin for edge-to-edge on mobile */
+      }
+      @media (min-width: 769px) {
+        .technical-matrix-wrapper {
+          margin: 0;
+          overflow: visible;
+        }
+      }
 
       .technical-matrix {
         padding: 3rem;
@@ -221,6 +245,12 @@ const technicalMatrix = [
         background: var(--bg-subtle);
         border: 1px solid var(--border);
         transition: var(--theme-transition);
+        min-width: 800px; /* Ensure table structure persists for scroll */
+      }
+      @media (min-width: 1025px) {
+        .technical-matrix {
+          min-width: 100%;
+        }
       }
 
       .matrix-grid { display: flex; flex-direction: column; width: 100%; }

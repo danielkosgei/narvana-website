@@ -209,5 +209,21 @@ const { title, price, description, features, cta, highlighted = false } = Astro.
 
   .btn.full-width { width: 100%; padding: 1.25rem; font-size: 1rem; }
 
+  @media (max-width: 768px) {
+    .pricing-card {
+      padding: 2.5rem 1.5rem !important;
+      gap: 2.5rem;
+    }
+    .badge-premium {
+      left: 1.5rem;
+    }
+    .amount {
+      font-size: 3.5rem;
+    }
+    .description {
+      font-size: 1rem;
+    }
+  }
+
   .mono { font-family: 'JetBrains Mono', monospace; }
 </style>
