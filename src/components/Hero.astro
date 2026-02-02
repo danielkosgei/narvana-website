@@ -2,15 +2,15 @@
   <div class="container hero-content">
     <div class="hero-text-side">
       <div class="badge animate">
-        <span class="dot"></span> Next-gen Nix-native PaaS
+        <span class="dot"></span> Self-Hostable Deployment Platform
       </div>
       <h1 class="animate delay-1">
-        Redefining <span class="text-glow">Infrastructure</span><br/>
-        for Modern Deployment.
+        The Self-Hostable<br/>
+        <span class="text-glow">PaaS</span> Built Right.
       </h1>
       <p class="description animate delay-2">
-        A self-hosted control plane that understands your project's DNA. 
-        Intelligent node scheduling, immutable builds, and zero-config flakes.
+        Nix-powered builds, Podman containers, zero vendor lock-in. 
+        Deploy modern apps on infrastructure you own.
       </p>
       <div class="actions animate delay-3">
         <a href="#" class="btn btn-primary">Start Deploying</a>
@@ -44,35 +44,35 @@
     const scenarios = [
       [
         { text: "$ narvana deploy", class: "cmd" },
-        { text: "Analyzing project schema...", class: "muted" },
-        { text: "✓ Identified Go workspace", class: "teal" },
-        { text: "Building Nix store paths...", class: "orange" },
-        { text: "Scheduling on node: dev-1", class: "purple" },
-        { text: "✓ Live at narvana.app [0.8s]", class: "green" }
+        { text: "Cloning repository...", class: "muted" },
+        { text: "✓ Detected Go project", class: "teal" },
+        { text: "Building with Nix...", class: "orange" },
+        { text: "Starting container...", class: "purple" },
+        { text: "✓ Live at api.yourserver.com", class: "green" }
       ],
       [
-        { text: "$ narvana deploy --flavor rust", class: "cmd" },
-        { text: "Fetching crates...", class: "muted" },
-        { text: "✓ Build closure complete", class: "teal" },
-        { text: "Optimizing LTO binary...", class: "orange" },
-        { text: "Deploying to London-02", class: "purple" },
-        { text: "✓ API Ready [1.2s]", class: "green" }
+        { text: "$ narvana deploy frontend/", class: "cmd" },
+        { text: "Installing dependencies...", class: "muted" },
+        { text: "✓ Next.js 14 detected", class: "teal" },
+        { text: "Building production bundle...", class: "orange" },
+        { text: "Deploying to your node...", class: "purple" },
+        { text: "✓ Live at app.yourserver.com", class: "green" }
       ],
       [
-        { text: "$ narvana deploy --env production", class: "cmd" },
-        { text: "Propagating Nix store paths...", class: "muted" },
-        { text: "✓ Hash mismatch 0 detected [fixed]", class: "teal" },
-        { text: "Starting Python ML service...", class: "orange" },
-        { text: "Scale factor: 4 nodes", class: "purple" },
-        { text: "✓ Production Live [2.4s]", class: "green" }
+        { text: "$ narvana deploy --prod", class: "cmd" },
+        { text: "Pulling latest...", class: "muted" },
+        { text: "✓ Python FastAPI detected", class: "teal" },
+        { text: "Running in Podman...", class: "orange" },
+        { text: "Health check passed...", class: "purple" },
+        { text: "✓ Production ready", class: "green" }
       ],
       [
-        { text: "$ narvana init elixir-app", class: "cmd" },
-        { text: "Scaffolding Phoenix project...", class: "muted" },
-        { text: "✓ Configured distributed BEAM", class: "teal" },
-        { text: "Linking database cluster...", class: "orange" },
-        { text: "Node: phoenix-primary-1", class: "purple" },
-        { text: "✓ Node Online [0.5s]", class: "green" }
+        { text: "$ narvana deploy api/", class: "cmd" },
+        { text: "Analyzing Cargo.toml...", class: "muted" },
+        { text: "✓ Rust project detected", class: "teal" },
+        { text: "Compiling release build...", class: "orange" },
+        { text: "Container is live...", class: "purple" },
+        { text: "✓ Deployed in 1.2s", class: "green" }
       ]
     ];
 
